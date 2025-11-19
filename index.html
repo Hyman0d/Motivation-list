@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💬 Генератор Цитат</title>
+  
+  <style>
+    /* ========== ОБЩИЕ СТИЛИ ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      /* Фоновый градиент - можно менять цвета! */
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      /* Анимация фона (меняется плавно) */
+      animation: gradientShift 10s ease infinite;
+      background-size: 200% 200%;
+    }
+    
+    /* Анимация изменения градиента */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* ========== КОНТЕЙНЕР ========== */
+    .container {
+      background: rgba(255, 255, 255, 0.95); /* Почти белый, чуть прозрачный */
+      backdrop-filter: blur(10px); /* Размытие фона */
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      /* Анимация появления */
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* ========== ИКОНКА ========== */
+    .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      /* Анимация покачивания */
+      animation: bounce 2s ease infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    /* ========== ЗАГОЛОВОК ========== */
+    h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      /* Градиент на текст */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+    
+    /* ========== ЦИТАТА ========== */
+    .quote-container {
+      margin: 40px 0;
+      min-height: 200px; /* Минимальная высота чтобы не прыгало */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .quote-text {
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 20px;
+      font-style: italic; /* Курсив */
+      /* Анимация появления текста */
+      animation: slideIn 0.5s ease;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .quote-author {
+      font-size: 18px;
+      color: #667eea;
+      font-weight: 600;
+      /* Анимация с задержкой */
+      animation: slideIn 0.5s ease 0.2s backwards;
+    }
+    
+    /* ========== КНОПКА ========== */
+    .btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 50px; /* Круглая кнопка */
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px); /* Поднимается */
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4); /* Тень больше */
+    }
+    
+    .btn:active {
+      transform: translateY(0); /* Возвращается */
+    }
+    
+    /* Кнопка копирования */
+    .btn-copy {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      font-size: 16px;
+      padding: 12px 30px;
+    }
+    
+    .btn-copy:hover {
+      box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+    }
+    
+    /* ========== СЧЁТЧИК ========== */
+    .counter {
+      margin-top: 30px;
+      color: #999;
+      font-size: 14px;
+    }
+    
+    /* ========== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ========== */
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+      
+      .quote-text {
+        font-size: 22px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <!-- Иконка -->
+    <div class="icon">💡</div>
+    
+    <!-- Заголовок -->
+    <h1>Генератор Мотивации</h1>
+    <p class="subtitle">Получи порцию вдохновения!</p>
+    
+    <!-- Цитата -->
+    <div class="quote-container">
+      <div class="quote-text" id="quoteText">
+        "Нажми на кнопку, чтобы получить цитату!"
+      </div>
+      <div class="quote-author" id="quoteAuthor"></div>
+    </div>
+    
+    <!-- Кнопки -->
+    <button class="btn" onclick="getRandomQuote()">
+      🎲 Новая цитата
+    </button>
+    
+    <button class="btn btn-copy" onclick="copyQuote()">
+      📋 Копировать
+    </button>
+    
+    <!-- Счётчик -->
+    <div class="counter">
+      Цитат показано: <span id="counter">0</span>
+    </div>
+  </div>
+  
+  <script>
+    // ========== МАССИВ ЦИТАТ ==========
+    // Можешь добавлять свои цитаты в этот массив!
+    
+    const quotes = [
+      {
+        text: "Единственный способ делать великую работу – любить то, что ты делаешь.",
+        author: "Стив Джобс"
+      },
+      {
+        text: "Не бойся медленно идти, бойся стоять на месте.",
+        author: "Китайская пословица"
+      },
+      {
+        text: "Успех – это способность идти от неудачи к неудаче, не теряя энтузиазма.",
+        author: "Уинстон Черчилль"
+      },
+      {
+        text: "Будущее принадлежит тем, кто верит в красоту своих мечтаний.",
+        author: "Элеонора Рузвельт"
+      },
+      {
+        text: "Программирование – это искусство управлять сложностью.",
+        author: "Брайан Керниган"
+      },
+      {
+        text: "Лучшее время для посадки дерева было 20 лет назад. Второе лучшее время – сейчас.",
+        author: "Китайская пословица"
+      },
+      {
+        text: "Не важно, как медленно ты идёшь, главное – не останавливайся.",
+        author: "Конфуций"
+      },
+      {
+        text: "Код работает – не трогай. Код не работает – Google поможет.",
+        author: "Каждый программист"
+      },
+      {
+        text: "Мастерство – это не талант. Это тысячи часов практики.",
+        author: "Малкольм Гладуэлл"
+      },
+      {
+        text: "Если хочешь идти быстро – иди один. Если хочешь далеко – идите вместе.",
+        author: "Африканская пословица"
+      },
+      {
+        text: "Сначала реши проблему, потом пиши код.",
+        author: "Джон Джонсон"
+      },
+      {
+        text: "Твоё время ограничено, не трать его на чужую жизнь.",
+        author: "Стив Джобс"
+      },
+      {
+        text: "Лучший способ предсказать будущее – создать его.",
+        author: "Питер Друкер"
+      },
+      {
+        text: "Отладка в два раза сложнее, чем написание кода. Не пиши слишком умный код!",
+        author: "Брайан Керниган"
+      },
+      {
+        text: "Неважно сколько раз ты упал. Важно сколько раз поднялся.",
+        author: "Винс Ломбарди"
+      }
+    ];
+    
+    // ========== ПЕРЕМЕННЫЕ ==========
+    let counter = 0; // Счётчик показанных цитат
+    let currentQuote = {}; // Текущая цитата
+    let lastIndex = -1; // Индекс последней цитаты (чтобы не повторялась)
+    
+    // Получаем элементы со страницы
+    const quoteText = document.getElementById('quoteText');
+    const quoteAuthor = document.getElementById('quoteAuthor');
+    const counterDisplay = document.getElementById('counter');
+    
+    // ========== ФУНКЦИЯ: ПОЛУЧИТЬ СЛУЧАЙНУЮ ЦИТАТУ ==========
+    function getRandomQuote() {
+      // Генерируем случайное число от 0 до длины массива
+      let randomIndex;
+      
+      // Цикл чтобы не показывать одну и ту же цитату дважды подряд
+      do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+        // Math.random() - случайное число от 0 до 1
+        // Math.floor() - округление вниз (0.7 → 0)
+      } while (randomIndex === lastIndex && quotes.length > 1);
+      
+      // Сохраняем индекс
+      lastIndex = randomIndex;
+      
+      // Получаем цитату из массива
+      currentQuote = quotes[randomIndex];
+      
+      // Обновляем текст на странице
+      quoteText.textContent = `"${currentQuote.text}"`;
+      quoteAuthor.textContent = `— ${currentQuote.author}`;
+      
+      // Увеличиваем счётчик
+      counter++;
+      counterDisplay.textContent = counter;
+      
+      // Добавляем класс для анимации (перезапускаем анимацию)
+      quoteText.style.animation = 'none'; // Сбрасываем анимацию
+      setTimeout(() => {
+        quoteText.style.animation = ''; // Включаем снова
+      }, 10);
+    }
+    
+    // ========== ФУНКЦИЯ: КОПИРОВАТЬ ЦИТАТУ ==========
+    function copyQuote() {
+      // Проверяем что цитата есть
+      if (!currentQuote.text) {
+        alert('Сначала получи цитату! 😊');
+        return;
+      }
+      
+      // Формируем текст для копирования
+      const textToCopy = `"${currentQuote.text}" — ${currentQuote.author}`;
+      
+      // Копируем в буфер обмена
+      // navigator.clipboard - современный API для копирования
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        // Если успешно
+        alert('✅ Цитата скопирована!');
+      }).catch(() => {
+        // Если ошибка (старые браузеры)
+        // Используем старый метод
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('✅ Цитата скопирована!');
+      });
+    }
+    
+    // ========== РАБОТА С КЛАВИАТУРОЙ ==========
+    document.addEventListener('keydown', function(event) {
+      // Пробел или Enter - новая цитата
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault(); // Отменяем стандартное действие
+        getRandomQuote();
+      }
+      
+      // C - копировать
+      if (event.key === 'c' || event.key === 'C') {
+        copyQuote();
+      }
+    });
+    
+    // ========== ПЕРВЫЙ ЗАПУСК ==========
+    // Показываем первую цитату при загрузке
+    getRandomQuote();
+  </script>
+  
+</body>
+</html>
